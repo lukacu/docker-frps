@@ -1,17 +1,11 @@
-Docker container for FRP server.
+Docker container for the FRP server and dashboard.
 
-The image includes FRP server v0.72.0 and its dashboard. Upgrade the server
-before upgrading clients. FRP guarantees compatibility within nine minor
-releases; for v0.72.0, clients older than v0.64.0 are outside that support
-window. The default v1 wire protocol remains supported, but will be deprecated
-when v2 becomes the default and may be removed in v0.78.0 or later. Enable v2
-on clients only after upgrading both ends; for SUDP, upgrade both proxy and
-visitor clients first.
+Check the [FRP release notes](https://github.com/fatedier/frp/releases) for
+compatibility and protocol changes before upgrading the server and clients.
 
-Since FRP v0.70.1, HTTP virtual hosts no longer accept HTTP/1.1 `Upgrade: h2c`
-requests. Cleartext HTTP/2 prior knowledge remains supported.
-
-The image includes two useful server plugins that can be enabled dynamically. The first one is PortManager that maintains a persistent mapping of proxy ports in case the server is restarted. This way the ports will not be redistributed even if the image is upgraded. The second plugin is ACMEProxy, it uses Let's Encrypt (or any other ACME based certificate authority) to automatically secure exposed HTTP connections and redirect them to HTTPS.
+Optional plugins include PortManager for persistent proxy port mappings,
+ACMEProxy for HTTPS certificates and redirects, and LinkNotifier for email
+notifications about proxy ports.
 
 Environment configuration:
 
