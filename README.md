@@ -2,22 +2,17 @@ Docker container for FRP server.
 
 ### Publishing the image
 
-The GitHub Actions workflow publishes this server image to Docker Hub. In the
-GitHub repository's **Settings > Secrets and variables > Actions**, configure:
+In **Settings > Secrets and variables > Actions**, configure:
 
- * Repository variable `DOCKERHUB_REPOSITORY`: the full Docker Hub repository
-   name, for example `skokec/frpc`.
- * Repository secret `DOCKERHUB_USERNAME`: a Docker Hub account that can push
-   to that repository.
- * Repository secret `DOCKERHUB_TOKEN`: an access token for that account with
-   permission to push to the repository.
+ * Variable `DOCKERHUB_REPOSITORY`: Docker Hub repository (e.g. `username/image`).
+ * Secret `DOCKERHUB_USERNAME`: account with push access.
+ * Secret `DOCKERHUB_TOKEN`: access token with push permission.
 
-Pushing a version tag such as `v0.65.0` publishes the same Docker image tag.
-To publish another revision, run **Publish Docker image** from the Actions
-tab, select the branch or tag to build, and provide the Docker image tag.
-The workflow must exist on the selected revision, and manual runs require it
-to exist on the default branch. The tag must be a valid Docker tag. The image
-tag does not change the FRP version configured in the selected Dockerfile.
+Push a version tag such as `v0.65.0` to publish an image with the same tag.
+Alternatively, run **Publish Docker image** from the Actions tab, selecting a
+revision and a valid Docker image tag. The workflow must exist on both the
+selected revision and the default branch. The image tag does not change the FRP
+version in the selected Dockerfile.
 
 The image includes two useful server plugins that can be enabled dynamically. The first one is PortManager that maintains a persistent mapping of proxy ports in case the server is restarted. This way the ports will not be redistributed even if the image is upgraded. The second plugin is ACMEProxy, it uses Let's Encrypt (or any other ACME based certificate authority) to automatically secure exposed HTTP connections and redirect them to HTTPS.
 
