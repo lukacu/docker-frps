@@ -87,7 +87,7 @@ func (s *ProxyServer) runFrontend(name string, tlsConfig *tls.Config, l net.List
 		// accept next connection to this frontend
 		conn, err := l.Accept()
 		if err != nil {
-			s.Printf("Failed to accept new connection for '%v': %v", conn.RemoteAddr())
+			s.Printf("Failed to accept new connection for '%v': %v", name, err)
 			if e, ok := err.(net.Error); ok {
 				if e.Temporary() {
 					continue
