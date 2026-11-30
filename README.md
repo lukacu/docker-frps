@@ -1,11 +1,6 @@
 Docker container for the FRP server and dashboard.
 
-Check the [FRP release notes](https://github.com/fatedier/frp/releases) for
-compatibility and protocol changes before upgrading the server and clients.
-
-Optional plugins include PortManager for persistent proxy port mappings,
-ACMEProxy for HTTPS certificates and redirects, and LinkNotifier for email
-notifications about proxy ports.
+The image includes two useful server plugins that can be enabled dynamically. The first one is PortManager that maintains a persistent mapping of proxy ports in case the server is restarted. This way the ports will not be redistributed even if the image is upgraded. The second plugin is ACMEProxy, it uses Let's Encrypt (or any other ACME based certificate authority) to automatically secure exposed HTTP connections and redirect them to HTTPS.
 
 Environment configuration:
 
@@ -65,3 +60,20 @@ To activate the email notification, FRP client must provide the following meta d
  * `meta_notify_email` - set to email address that will recieve the notificaiton
  * `meta_local_port` - set to local port used (the same as local_port)
  * `meta_frpc_prefix` - set to FRP client specific name (e.g., server hostname)
+
+
+=======
+### Publishing the image
+
+For automatic publishing to Docker Hub using GitHub Actions configure in repository:
+
+ * Variable `DOCKERHUB_REPOSITORY`: Docker Hub repository (e.g. `username/image`).
+ * Secret `DOCKERHUB_USERNAME`: account with push access.
+ * Secret `DOCKERHUB_TOKEN`: access token with push permission.
+
+Push a version tag such as `v0.65.0` to publish an image with the same tag.
+Alternatively, run **Publish Docker image** from the Actions tab, selecting a
+revision and a valid Docker image tag. The workflow must exist on both the
+selected revision and the default branch. The image tag does not change the FRP
+version in the selected Dockerfile.
+
