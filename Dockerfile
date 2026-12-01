@@ -1,11 +1,22 @@
-FROM golang:alpine AS build
+FROM golang:1.26-alpine AS source
 
-RUN apk --no-cache add build-base git gcc
+RUN apk add --no-cache git
 
-ENV FRP_VERSION 0.65.0
+ENV FRP_VERSION 0.72.0
 
-RUN git clone https://github.com/fatedier/frp.git /frp && cd /frp && git reset --hard v${FRP_VERSION}
-RUN cd /frp && make
+RUN git clone --depth 1 --branch v${FRP_VERSION} https://github.com/fatedier/frp.git /frp
+
+FROM node:24-alpine AS dashboard
+
+COPY --from=source /frp/web /web
+RUN cd /web && npm ci && npm run build --workspace frps
+
+FROM source AS build
+
+ENV CGO_ENABLED=0
+
+COPY --from=dashboard /web/frps/dist /frp/web/frps/dist
+RUN cd /frp && go build -trimpath -ldflags "-s -w" -tags frps -o bin/frps ./cmd/frps
 
 ADD ./plugins /src
 RUN cd /src/portmanager && go build
